@@ -26,3 +26,12 @@ missing OIDC identity fails closed before publication.
 ## Test implications
 
 Workflow tests enforce source, CI, runtime, identity, runner, and token rules.
+
+## Tokenless guard alignment (Task #21)
+
+Pin the reviewed npm client with install scripts disabled. Revalidate the tested
+commit against current main immediately before publication, require GitHub OIDC
+and isolate user/global npm configuration with distinct empty temporary files.
+Preserve exact-source CI, artifact sealing, provenance and ordinary metadata
+preparation. Regression tests execute the workflow shell; rollback holds release
+and never restores stored npm credentials.
