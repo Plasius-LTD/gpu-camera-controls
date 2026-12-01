@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-01
+
 - Patch only the compatible development process-launcher lock entries and retain installed argument-parser/child-process regressions (#21).
 
 
 - Align the tokenless publication client, final main check and isolated npm configuration with the Schema release contract (#21).
+
 ## [0.1.3] - 2026-11-22
 
 - Refresh security tooling and the published GPU camera dependency; validate clean installation, public artifacts, and existing camera-control behavior.
@@ -88,6 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.1.0]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.0
 [0.1.1]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.1
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-camera-controls/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-camera-controls/compare/v0.1.4...HEAD
 [0.1.2]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.2
 [0.1.3]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.3
+[0.1.4]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.4
