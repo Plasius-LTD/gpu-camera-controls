@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 - Add an optional headless `./gestures` runtime and types for hold-to-walk with horizontal turning, two-contact reverse/look, neutral taps/swipes, bounded validation and explicit cancellation.
 - Patch the development matcher dependency to minimatch 11.0.22 and its compatible brace-expansion 5.1.6 dependency, removing the existing cache-key advisory without changing runtime dependencies.
 
@@ -94,7 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.1.0]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.0
 [0.1.1]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.1
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-camera-controls/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-camera-controls/compare/v0.2.0...HEAD
 [0.1.2]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.2
 [0.1.3]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.3
 [0.1.4]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.4
+[0.2.0]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.2.0
