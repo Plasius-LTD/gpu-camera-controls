@@ -4,3 +4,4 @@
 - [ADR 0002: Multimodal Camera Control Platform](./adr-0002-multimodal-camera-control-platform.md)
 - [ADR 0003: Embodied Actions and Cancellable View Transitions](./adr-0003-embodied-actions-and-cancellable-view-transitions.md)
 - [ADR 0004: Hosted OIDC Package Publication](./adr-0004-hosted-oidc-package-publication.md)
+- [ADR 0005: Optional Headless Touch Locomotion Gestures](./adr-0005-headless-touch-locomotion.md)

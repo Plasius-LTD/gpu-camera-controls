@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add an optional headless `./gestures` runtime and types for hold-to-walk with horizontal turning, two-contact reverse/look, neutral taps/swipes, bounded validation and explicit cancellation.
+- Patch the development matcher dependency to minimatch 11.0.22 and its compatible brace-expansion 5.1.6 dependency, removing the existing cache-key advisory without changing runtime dependencies.
+
 ## [0.1.4] - 2026-12-01
 
 - Patch only the compatible development process-launcher lock entries and retain installed argument-parser/child-process regressions (#21).

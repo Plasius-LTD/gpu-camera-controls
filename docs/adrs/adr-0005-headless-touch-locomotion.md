@@ -1,0 +1,19 @@
+# ADR 0005: Optional headless touch locomotion gestures
+
+Status: Accepted, 2026-12-24.
+
+Touch hold/turn and multi-contact reverse/look recognition is reusable input
+behavior, rather than authored game content. Add an optional `./gestures` entry
+point with executable runtime and matching declarations, without changing the
+default camera controller. Do not add DOM/React/renderer coupling or game actions.
+The host samples held movement and maps neutral swipes to its own actions.
+
+Use bounded contact state, copied points, strict options, explicit cancellation
+and fail-closed malformed active input. No hidden timers or global resources.
+Camera math continues to belong to `gpu-camera`. Host lifecycle and focus
+remain the responsibility of `game-runtime/browser` or equivalent integration.
+
+This permits independent clients to share the actual gesture algorithm, removes
+private copies after approved release, and avoids bringing camera/XR code into
+headless consumers that need only this subpath. Existing interactions stay
+backwards compatible. See [design](../design/touch-locomotion-gestures.md).
