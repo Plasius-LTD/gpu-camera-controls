@@ -1,0 +1,18 @@
+import { createTouchLocomotionGestures } from '@plasius/gpu-camera-controls/gestures';
+import type { TouchLocomotionGesture, TouchLocomotionGestures } from '@plasius/gpu-camera-controls/gestures';
+
+const controls: TouchLocomotionGestures = createTouchLocomotionGestures({ holdMs: 400 });
+const accepted: boolean = controls.begin(0, { x: 1, y: 2 }, 0);
+const movement: -1 | 0 | 1 = controls.sample(400);
+const gesture: TouchLocomotionGesture | undefined = controls.update(0, { x: 2, y: 2 });
+if (gesture?.type === 'swipe') {
+  const direction: 'left' | 'right' | 'up' | 'down' = gesture.direction;
+  void direction;
+}
+// @ts-expect-error Unknown option must not be accepted.
+createTouchLocomotionGestures({ run: true });
+// @ts-expect-error Coordinates require both axes.
+controls.update(0, { x: 1 });
+void accepted; void movement;
+controls.end(0, { x: 2, y: 2 }, 500, true);
+controls.reset();

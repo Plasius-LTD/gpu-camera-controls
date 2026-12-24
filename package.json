@@ -34,11 +34,16 @@
       "import": "./dist/xr.js",
       "require": "./dist/xr.cjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./gestures": {
+      "types": "./src/gestures.d.ts",
+      "import": "./dist/gestures.js",
+      "require": "./dist/gestures.cjs"
+    }
   },
   "scripts": {
     "build": "tsup",
-    "typecheck": "node --check src/index.js && node --check src/browser.js && node --check src/xr.js",
+    "typecheck": "node --check src/index.js && node --check src/browser.js && node --check src/xr.js && node --check src/gestures.js && tsc --noEmit --strict --module nodenext --target es2022 tests/gestures-types.mts",
     "audit:eslint": "eslint . --max-warnings=0",
     "audit:deps": "npm ls --all --omit=optional --omit=peer > /dev/null 2>&1 || true",
     "audit:npm": "npm audit --audit-level=high --omit=dev",
@@ -47,7 +52,7 @@
     "test": "npm run test:unit",
     "test:unit": "node --test",
     "test:coverage": "c8 --reporter=lcov --reporter=text node --test",
-    "pack:check": "node scripts/release-changelog.mjs check CHANGELOG.md && npm run privacy:check && node scripts/verify-public-package.cjs",
+    "pack:check": "node scripts/release-changelog.mjs check CHANGELOG.md && npm run privacy:check && node scripts/verify-public-package.cjs && node --test tests/gestures-package.check.mjs",
     "prepublishOnly": "npm run build && npm run pack:check",
     "privacy:check": "node scripts/verify-private-artifacts.cjs",
     "test:privacy": "node --experimental-test-coverage --test-coverage-include=scripts/private-artifact-policy.cjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=60 --test tests/private-artifact-policy.test.cjs tests/schema-release.test.cjs",

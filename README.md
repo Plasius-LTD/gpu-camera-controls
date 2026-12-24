@@ -1,5 +1,39 @@
 # @plasius/gpu-camera-controls
 
+## Optional headless touch locomotion
+
+Import the small `./gestures` entry point to share hold-to-walk and horizontal
+turning without DOM, React, a renderer or camera math. Existing controller
+defaults are unchanged. The host owns permission, focus, rollout and action
+mapping, and supplies CSS pixels plus a monotonic millisecond clock.
+
+```js
+import { createTouchLocomotionGestures } from '@plasius/gpu-camera-controls/gestures';
+
+const gestures = createTouchLocomotionGestures({ holdMs: 270 });
+gestures.begin(1, { x: 100, y: 100 }, 0);
+gestures.sample(270); // 1: forward; -1: two-finger reverse; 0: neutral
+gestures.update(1, { x: 140, y: 100 }); // { type: 'turn', dx: 40 }
+gestures.end(1, { x: 140, y: 100 }, 400);
+gestures.reset(); // Required on blur, hidden, detach or input ownership loss.
+```
+
+Two-contact centroid dragging emits relative `look` and stops reverse. Release
+emits a neutral `tap` or directional `swipe`; map those to your product's actions.
+After a partial release the remaining contacts are blocked. Three contacts
+block input; a fourth requires `reset()` before another gesture. Invalid active
+positions/sample times stop held movement. Duplicate/unknown contacts cannot
+steal a hold. Retain keyboard/gamepad and assistive alternatives; apply touch
+suppression only to the aiming surface, preserving page zoom elsewhere.
+
+Options default to 270ms hold, 13px dead zone, 32px swipe and an exclusive 330ms
+tap duration. Values must be positive finite <=10,000 and swipe >= dead zone.
+Contact IDs are non-negative safe integers; coordinates finite within
+±1,000,000; times finite non-negative <=Number.MAX_SAFE_INTEGER. Samples must
+not go backwards. No timers, listeners, logging or additional dependencies.
+See the [design](docs/design/touch-locomotion-gestures.md) and
+[ADR 0005](docs/adrs/adr-0005-headless-touch-locomotion.md).
+
 [![npm version](https://img.shields.io/npm/v/@plasius/gpu-camera-controls.svg)](https://www.npmjs.com/package/@plasius/gpu-camera-controls)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Plasius-LTD/gpu-camera-controls/ci.yml?branch=main&label=build&style=flat)](https://github.com/Plasius-LTD/gpu-camera-controls/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Plasius-LTD/gpu-camera-controls)](./LICENSE)

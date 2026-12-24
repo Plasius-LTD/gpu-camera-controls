@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add an optional headless `./gestures` runtime and types for hold-to-walk with horizontal turning, two-contact reverse/look, neutral taps/swipes, bounded validation and explicit cancellation.
+
 ## [0.1.4] - 2026-12-01
 
 - Patch only the compatible development process-launcher lock entries and retain installed argument-parser/child-process regressions (#21).
