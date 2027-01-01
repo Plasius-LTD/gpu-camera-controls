@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Forward hold steering with a normalized, dead-zoned turn rate, preserving secondary cardinal gestures (#5).
+
 ## [0.4.0] - 2027-01-01
 
 ### Added

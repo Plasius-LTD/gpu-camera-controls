@@ -110,7 +110,12 @@ export function createCardinalGestures() {
   return directed(true);
 }
 
-function directed(cardinal) {
+/** Forward-only walking with horizontal drag controlling a normalized yaw rate. */
+export function createSteeringGestures() {
+  return directed(true, true);
+}
+
+function directed(cardinal, steer = false) {
   const fingers = new Map();
   const down = new Set();
   const { holdMs, deadZonePx, swipePx } = DEFAULTS;
@@ -175,6 +180,11 @@ function directed(cardinal) {
     sample(at) {
       if (!first || !tick(at) || mode !== "walk") return;
       const dx = first.x - first.origin.x, dy = first.y - first.origin.y;
+      if (steer) {
+        // Hold the requested rate between input events. Integrate on the simulation clock.
+        const t = Math.min(1, (Math.abs(dx) - deadZonePx) / 80);
+        return { forward: 1, turn: t <= 0 ? 0 : Math.sign(dx) * t * t * (3 - 2 * t) };
+      }
       const size = Math.hypot(dx, dy);
       return size < deadZonePx ? {forward:1,right:0} : {forward:-dy/size,right:dx/size};
     },

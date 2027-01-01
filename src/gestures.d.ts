@@ -57,3 +57,10 @@ export interface CardinalGestures extends Omit<DirectedGestures,"end"> {
 }
 /** Secondary flicks turn left/right, jump back on down and reverse heading on up. */
 export function createCardinalGestures():CardinalGestures;
+
+export interface SteeringGestures extends Omit<CardinalGestures,"sample"> {
+  /** Integrate turn (-1 left, +1 right) against simulation time at the host's angular speed. */
+  sample(at:number):{forward:1;turn:number}|undefined;
+}
+/** Cardinal secondary gestures and forward-only primary hold steering. */
+export function createSteeringGestures():SteeringGestures;
