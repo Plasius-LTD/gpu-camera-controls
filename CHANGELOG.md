@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
 ### Added
 
 - Add directed walking, primary and secondary contact actions and explicit surface capture to the optional gestures entry.
@@ -100,8 +102,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.1.0]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.0
 [0.1.1]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.1
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-camera-controls/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-camera-controls/compare/v0.3.0...HEAD
 [0.1.2]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.2
 [0.1.3]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.3
 [0.1.4]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.1.4
 [0.2.0]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.2.0
+[0.3.0]: https://github.com/Plasius-LTD/gpu-camera-controls/releases/tag/v0.3.0
