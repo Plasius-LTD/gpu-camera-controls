@@ -291,3 +291,13 @@ up returns `about-face`. The host chooses the turn angle and checks abilities.
 Holding for 270 ms switches to look. An owned panel allows immediate horizontal
 look-away and suppresses world actions through release. A cancellation, split
 direction or equal-axis diagonal does not fire a discrete action.
+
+### Forward hold steering
+
+Use `createSteeringGestures()` from `@plasius/gpu-camera-controls/gestures` with
+the same begin/update/end and panel ownership as cardinal gestures. After the
+270 ms hold, sample returns forward 1 and a signed turn rate. The first 13 CSS
+pixels on either side of the press go straight. Rate rises smoothly to full
+left (−1) or right (+1) over the next 80 pixels. Integrate the rate with the
+simulation time step and angular speed, then move along the resulting heading.
+Moving back to centre holds the new heading. Releasing stops the walk.

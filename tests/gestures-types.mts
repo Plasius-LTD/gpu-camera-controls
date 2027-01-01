@@ -26,3 +26,9 @@ const cardinal=createCardinalGestures();
 cardinal.begin(1,{x:0,y:0},0,'secondary');
 const stroke:CardinalAction|undefined=cardinal.end(1,{x:50,y:0},100);
 if(stroke?.type==='turn-right')void stroke.x;
+import {createSteeringGestures} from '@plasius/gpu-camera-controls/gestures';
+const steering=createSteeringGestures();
+const rate: number|undefined=steering.sample(300)?.turn;
+void rate;
+// @ts-expect-error steering gestures cannot strafe
+steering.sample(310)?.right;
