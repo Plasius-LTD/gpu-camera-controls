@@ -37,3 +37,16 @@ overflow, malformed input, caller mutation, instance isolation, a neutral second
 consumer, ESM/CJS packed exports, declaration checking, actual client regression
 vectors, >=80% LCOV for each changed runtime source, full prior suite, lint,
 build, dependency/privacy checks, CI and approved production package CD.
+
+## Directed profile
+
+The additive directed profile separates one-contact walking from secondary
+look. The host captures its pointers on the surface. For mouse input use
+primary or secondary at pointer down and suppress the browser context menu
+on that surface. Read up as negative CSS y. Hold travel begins forward and
+then follows the normalized displacement. A short vertical stroke resolves
+on release. Secondary horizontal drag or a sustained secondary press becomes
+look, never travel. Both real contacts must agree before a secondary stroke
+or tap can commit. Picking and authority belong to the host. Mark a contact
+as panel-owned at down to block action and walking for that whole sequence,
+even if turning changes focus. Reset on interruption or lost capture.

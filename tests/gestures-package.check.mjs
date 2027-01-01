@@ -6,6 +6,9 @@ test('public ESM and CJS gesture subpaths execute the same independent runtime',
   const esm = await import('@plasius/gpu-camera-controls/gestures');
   const cjs = createRequire(import.meta.url)('@plasius/gpu-camera-controls/gestures');
   for (const mod of [esm, cjs]) {
+    const directed=mod.createDirectedGestures();
+    directed.begin(0,{x:0,y:0},0,"secondary");
+    assert.equal(directed.end(0,{x:0,y:0},100).type,"context");
     assert.equal(typeof mod.createTouchLocomotionGestures, 'function');
     const g = mod.createTouchLocomotionGestures();
     g.begin(1, { x: 100, y: 100 }, 0);

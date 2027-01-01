@@ -16,3 +16,8 @@ controls.update(0, { x: 1 });
 void accepted; void movement;
 controls.end(0, { x: 2, y: 2 }, 500, true);
 controls.reset();
+import {createDirectedGestures, type DirectedAction} from '@plasius/gpu-camera-controls/gestures';
+const directed = createDirectedGestures();
+directed.begin(1, {x:1,y:1}, 0, 'secondary');
+const released:DirectedAction|undefined=directed.end(1,{x:1,y:1},50);
+void released;

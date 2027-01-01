@@ -99,3 +99,98 @@ export function createTouchLocomotionGestures(options = {}) {
     },
   };
 }
+
+/** Directed walking with a release-only short stroke and secondary look. */
+export function createDirectedGestures() {
+  const fingers = new Map();
+  const { holdMs, deadZonePx, swipePx } = DEFAULTS;
+  let mode, start, clock, last, source, captured, secondary, first;
+  function reset() {
+    fingers.clear();
+    mode = "idle";
+    clock = start = 0;
+    captured = secondary = false;
+    last = first = source = undefined;
+  }
+  reset();
+  const block = () => { mode = "blocked"; return false; };
+  function tick(at) {
+    if (mode === "blocked" || !validTime(at) || at < clock) return block();
+    clock = at;
+    if (mode === "pending" && at - start >= holdMs) {
+      if (secondary) mode = "look";
+      else if (!captured && first.travel < deadZonePx) mode = "walk";
+      else mode = "spent";
+    }
+    return true;
+  }
+  function center() {
+    const p = { x: 0, y: 0 };
+    for (const f of fingers.values()) { p.x += f.x; p.y += f.y; }
+    return { x: p.x / fingers.size, y: p.y / fingers.size };
+  }
+  function update(id, point, at) {
+    const f = fingers.get(id);
+    if (!f || f.up || !tick(at)) return;
+    if (!validPoint(point)) { block(); return; }
+    f.x = point.x; f.y = point.y;
+    f.travel = Math.max(f.travel, Math.hypot(f.x - f.origin.x, f.y - f.origin.y));
+    if (!secondary || mode === "ending") return;
+    const c = center();
+    const dx = c.x - last.x, dy = c.y - last.y;
+    if (mode === "pending" && Math.abs(dx) >= deadZonePx && Math.abs(dx) >= Math.abs(dy)) mode = "look";
+    if (mode === "look") {
+      last = c;
+      if (dx || dy) return { type: "look", dx, dy };
+    }
+  }
+  return {
+    begin(id, point, at, kind = "touch", panel = false) {
+      if (!validId(id) || !validPoint(point) || !tick(at) || !["touch","mouse","secondary"].includes(kind)
+        || fingers.has(id) || fingers.size >= 2) return block();
+      if (first && (source !== "touch" || kind !== source || first.up)) return block();
+      const transfer = first && (mode !== "pending" || first.travel >= deadZonePx);
+      const f = { ...copyPoint(point), origin: copyPoint(point), travel: 0, up: false };
+      if (!first) { first = f; start = at; source = kind; }
+      fingers.set(id, f);
+      captured ||= Boolean(panel);
+      secondary = kind === "secondary" || fingers.size === 2;
+      last = center();
+      mode = transfer ? "look" : "pending";
+      return true;
+    },
+    update,
+    sample(at) {
+      if (!first || !tick(at) || mode !== "walk") return;
+      const dx = first.x - first.origin.x, dy = first.y - first.origin.y;
+      const size = Math.hypot(dx, dy);
+      return size < deadZonePx ? {forward:1,right:0} : {forward:-dy/size,right:dx/size};
+    },
+    end(id, point, at, cancelled = false) {
+      const f = fingers.get(id);
+      if (!f || f.up) return;
+      if (cancelled) block();
+      update(id, point, at);
+      f.up = true;
+      const stroke = !captured && (mode === "pending" || mode === "ending") && at - start < holdMs;
+      const all = [...fingers.values()];
+      if (!all.every(item => item.up)) {
+        mode = stroke ? "ending" : "blocked";
+        return;
+      }
+      const location = center();
+      let type;
+      if (stroke) {
+        const vertical = sign => all.every(item => sign*(item.y-item.origin.y) >= swipePx &&
+          Math.abs(item.x-item.origin.x) < Math.abs(item.y-item.origin.y));
+        if (all.every(item => item.travel < deadZonePx)) type = secondary ? "context" : "interact";
+        else if (vertical(-1)) type = secondary ? "jump-back" : "rise";
+        else if (vertical(1)) type = secondary ? "about-face" : "crouch";
+      }
+      if (captured && !secondary && mode === "pending" && first.travel < deadZonePx) type = "surface";
+      reset();
+      return type ? { type, ...location } : undefined;
+    },
+    reset,
+  };
+}

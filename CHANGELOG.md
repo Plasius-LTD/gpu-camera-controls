@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add directed walking, primary and secondary contact actions and explicit surface capture to the optional gestures entry.
+
 ## [0.2.0] - 2026-12-24
 
 - Add an optional headless `./gestures` runtime and types for hold-to-walk with horizontal turning, two-contact reverse/look, neutral taps/swipes, bounded validation and explicit cancellation.

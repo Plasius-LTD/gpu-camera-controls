@@ -38,3 +38,15 @@ export interface TouchLocomotionGestures {
 
 /** No timers, DOM, renderer or game-specific action policy. Independent per host. */
 export function createTouchLocomotionGestures(options?: TouchLocomotionGestureOptions): TouchLocomotionGestures;
+
+export type DirectedContact = "touch" | "mouse" | "secondary";
+export type DirectedLook = {type:"look";dx:number;dy:number};
+export type DirectedAction = DirectedLook | (TouchGesturePoint & {type:"surface"|"interact"|"context"|"rise"|"crouch"|"jump-back"|"about-face"});
+export interface DirectedGestures {
+  begin(id:number, point:TouchGesturePoint, at:number, kind?:DirectedContact, panel?:boolean):boolean;
+  update(id:number, point:TouchGesturePoint, at:number):DirectedLook|undefined;
+  sample(at:number):{right:number;forward:number}|undefined;
+  end(id:number, point:TouchGesturePoint, at:number, cancelled?:boolean):DirectedAction|undefined;
+  reset():void;
+}
+export function createDirectedGestures():DirectedGestures;
