@@ -17,3 +17,13 @@ This permits independent clients to share the actual gesture algorithm, removes
 private copies after approved release, and avoids bringing camera/XR code into
 headless consumers that need only this subpath. Existing interactions stay
 backwards compatible. See [design](../design/touch-locomotion-gestures.md).
+
+### Directed profile, 2027-01-01
+
+A second exported factory uses the same coordinate space and lifecycle. A
+secondary gesture is two touch contacts or a secondary mouse pointer. Retain
+the original factory unchanged because reverse walking and tap semantics
+are incompatible. Travel is normalized, not a multiplier for diagonal speed.
+Capture is sticky until release. A captured secondary drag can change gaze
+but can never commit a world action. Cancel on ownership loss. The package
+does not choose a combat target or grant an ability.

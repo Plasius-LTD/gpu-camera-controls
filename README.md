@@ -267,3 +267,15 @@ Publication uses the owning repository main `cd.yml` and protected production
 environment with GitHub OIDC. The pinned client, final main check and isolated npm
 configuration are covered by executable release-boundary tests. See
 [the release design](docs/design/tokenless-release-guards.md) (Task #21).
+
+### Directed input profile
+
+Use `createDirectedGestures()` from `@plasius/gpu-camera-controls/gestures`
+for pointer-directed movement. Pass a monotonic timestamp to begin, update,
+sample and end. Pass touch, mouse or secondary at begin, then whether a
+surface owns the contact. A hold returns forward/right travel in local space,
+and dragging the held finger steers. Short upward/downward primary strokes
+report rise/crouch. Two fingers or secondary mouse report context on a tap,
+jump-back or about-face on a short vertical stroke and look on a drag.
+Surface taps have a separate result. Reset on blur, cancellation or capture
+loss. The host validates targets and abilities before executing any action.
