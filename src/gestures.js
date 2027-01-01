@@ -103,10 +103,12 @@ export function createTouchLocomotionGestures(options = {}) {
 /** Directed walking with a release-only short stroke and secondary look. */
 export function createDirectedGestures() {
   const fingers = new Map();
+  const down = new Set();
   const { holdMs, deadZonePx, swipePx } = DEFAULTS;
   let mode, start, clock, last, source, captured, secondary, first;
   function reset() {
     fingers.clear();
+    down.clear();
     mode = "idle";
     clock = start = 0;
     captured = secondary = false;
@@ -146,6 +148,7 @@ export function createDirectedGestures() {
   }
   return {
     begin(id, point, at, kind = "touch", panel = false) {
+      if (validId(id)) down.add(id);
       if (!validId(id) || !validPoint(point) || !tick(at) || !["touch","mouse","secondary"].includes(kind)
         || fingers.has(id) || fingers.size >= 2) return block();
       if (first && (source !== "touch" || kind !== source || first.up)) return block();
@@ -167,6 +170,11 @@ export function createDirectedGestures() {
       return size < deadZonePx ? {forward:1,right:0} : {forward:-dy/size,right:dx/size};
     },
     end(id, point, at, cancelled = false) {
+      if (!down.delete(id)) return;
+      if (mode === "blocked") {
+        if (!down.size) reset();
+        return;
+      }
       const f = fingers.get(id);
       if (!f || f.up) return;
       if (cancelled) block();

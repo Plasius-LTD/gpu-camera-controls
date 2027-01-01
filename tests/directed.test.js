@@ -66,3 +66,15 @@ test("captured scrolling can transfer to look but never activates the world",()=
  assert.equal(g.end(1,p(5,55),600),undefined);
  assert.equal(g.end(2,p(20,55),620),undefined);
 });
+test("overflow quarantines contacts through final lift, including later arrivals",()=>{
+ const g=createDirectedGestures();
+ for(const id of [1,2,3])g.begin(id,p(),id);
+ for(const id of [1,2])assert.equal(g.end(id,p(),10+id),undefined);
+ assert.equal(g.begin(4,p(),15),false);
+ assert.equal(g.sample(400),undefined);
+ g.end(3,p(),401,true);
+ assert.equal(g.begin(5,p(),402),false);
+ for(const id of [4,5])assert.equal(g.end(id,p(),404+id),undefined);
+ assert.equal(g.begin(6,p(),410),true);
+ assert.equal(g.end(6,p(),420).type,"interact");
+});
