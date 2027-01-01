@@ -279,3 +279,15 @@ report rise/crouch. Two fingers or secondary mouse report context on a tap,
 jump-back or about-face on a short vertical stroke and look on a drag.
 Surface taps have a separate result. Reset on blur, cancellation or capture
 loss. The host validates targets and abilities before executing any action.
+
+### Cardinal secondary swipes
+
+Use `createCardinalGestures()` from the same gestures entry point for four-way
+secondary strokes. Primary tap, walking, steering, rise and crouch are unchanged.
+A two-finger or right mouse tap requests context. Release before 270 ms with
+at least 32 CSS pixels of travel on the same dominant axis for each contact.
+Left and right return `turn-left` and `turn-right`. Down returns `jump-back`,
+up returns `about-face`. The host chooses the turn angle and checks abilities.
+Holding for 270 ms switches to look. An owned panel allows immediate horizontal
+look-away and suppresses world actions through release. A cancellation, split
+direction or equal-axis diagonal does not fire a discrete action.

@@ -50,3 +50,15 @@ look, never travel. Both real contacts must agree before a secondary stroke
 or tap can commit. Picking and authority belong to the host. Mark a contact
 as panel-owned at down to block action and walking for that whole sequence,
 even if turning changes focus. Reset on interruption or lost capture.
+
+### Cardinal secondary swipes
+
+Use `createCardinalGestures()` from the same gestures entry point for four-way
+secondary strokes. Primary tap, walking, steering, rise and crouch are unchanged.
+A two-finger or right mouse tap requests context. Release before 270 ms with
+at least 32 CSS pixels of travel on the same dominant axis for each contact.
+Left and right return `turn-left` and `turn-right`. Down returns `jump-back`,
+up returns `about-face`. The host chooses the turn angle and checks abilities.
+Holding for 270 ms switches to look. An owned panel allows immediate horizontal
+look-away and suppresses world actions through release. A cancellation, split
+direction or equal-axis diagonal does not fire a discrete action.

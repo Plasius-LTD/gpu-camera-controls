@@ -21,3 +21,8 @@ const directed = createDirectedGestures();
 directed.begin(1, {x:1,y:1}, 0, 'secondary');
 const released:DirectedAction|undefined=directed.end(1,{x:1,y:1},50);
 void released;
+import {createCardinalGestures,type CardinalAction} from '@plasius/gpu-camera-controls/gestures';
+const cardinal=createCardinalGestures();
+cardinal.begin(1,{x:0,y:0},0,'secondary');
+const stroke:CardinalAction|undefined=cardinal.end(1,{x:50,y:0},100);
+if(stroke?.type==='turn-right')void stroke.x;
