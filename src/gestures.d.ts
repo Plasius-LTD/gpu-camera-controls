@@ -50,3 +50,10 @@ export interface DirectedGestures {
   reset():void;
 }
 export function createDirectedGestures():DirectedGestures;
+
+export type CardinalAction = DirectedAction | (TouchGesturePoint & {type:"turn-left"|"turn-right"});
+export interface CardinalGestures extends Omit<DirectedGestures,"end"> {
+  end(id:number, point:TouchGesturePoint, at:number, cancelled?:boolean):CardinalAction|undefined;
+}
+/** Secondary flicks turn left/right, jump back on down and reverse heading on up. */
+export function createCardinalGestures():CardinalGestures;

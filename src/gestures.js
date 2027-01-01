@@ -102,6 +102,15 @@ export function createTouchLocomotionGestures(options = {}) {
 
 /** Directed walking with a release-only short stroke and secondary look. */
 export function createDirectedGestures() {
+  return directed(false);
+}
+
+/** Horizontal flicks resolve once, on release. Hold to look around. */
+export function createCardinalGestures() {
+  return directed(true);
+}
+
+function directed(cardinal) {
   const fingers = new Map();
   const down = new Set();
   const { holdMs, deadZonePx, swipePx } = DEFAULTS;
@@ -140,7 +149,7 @@ export function createDirectedGestures() {
     if (!secondary || mode === "ending") return;
     const c = center();
     const dx = c.x - last.x, dy = c.y - last.y;
-    if (mode === "pending" && Math.abs(dx) >= deadZonePx && Math.abs(dx) >= Math.abs(dy)) mode = "look";
+    if ((!cardinal || captured) && mode === "pending" && Math.abs(dx) >= deadZonePx && Math.abs(dx) >= Math.abs(dy)) mode = "look";
     if (mode === "look") {
       last = c;
       if (dx || dy) return { type: "look", dx, dy };
@@ -192,7 +201,14 @@ export function createDirectedGestures() {
         const vertical = sign => all.every(item => sign*(item.y-item.origin.y) >= swipePx &&
           Math.abs(item.x-item.origin.x) < Math.abs(item.y-item.origin.y));
         if (all.every(item => item.travel < deadZonePx)) type = secondary ? "context" : "interact";
-        else if (vertical(-1)) type = secondary ? "jump-back" : "rise";
+        else if (secondary && cardinal) {
+          const horizontal = sign => all.every(item => sign*(item.x-item.origin.x) >= swipePx &&
+            Math.abs(item.y-item.origin.y) < Math.abs(item.x-item.origin.x));
+          if (horizontal(-1)) type = "turn-left";
+          else if (horizontal(1)) type = "turn-right";
+          else if (vertical(-1)) type = "about-face";
+          else if (vertical(1)) type = "jump-back";
+        } else if (vertical(-1)) type = secondary ? "jump-back" : "rise";
         else if (vertical(1)) type = secondary ? "about-face" : "crouch";
       }
       if (captured && !secondary && mode === "pending" && first.travel < deadZonePx) type = "surface";

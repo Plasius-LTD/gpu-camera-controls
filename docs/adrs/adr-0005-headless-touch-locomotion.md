@@ -27,3 +27,10 @@ are incompatible. Travel is normalized, not a multiplier for diagonal speed.
 Capture is sticky until release. A captured secondary drag can change gaze
 but can never commit a world action. Cancel on ownership loss. The package
 does not choose a combat target or grant an ability.
+
+### Cardinal profile
+
+An opt-in profile keeps the original directed action union source-compatible.
+Delay free horizontal look until the hold boundary so a short stroke cannot
+produce both a continuous pan and a turn. Keep the panel look-away exception
+and suppress world actions over captured surfaces. The game chooses the angle.
