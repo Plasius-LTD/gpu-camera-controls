@@ -17,6 +17,21 @@ test('public ESM and CJS gesture subpaths execute the same independent runtime',
     const c = mod.createCardinalGestures();
     c.begin(1, { x: 100, y: 100 }, 0, "secondary");
     assert.equal(c.end(1, { x: 145, y: 100 }, 90).type, "turn-right");
+    for (const factory of [mod.createCardinalGestures, mod.createSteeringGestures]) {
+      const old = factory();
+      old.begin(1, {x:100,y:100}, 0, "secondary");
+      assert.equal(old.end(1, {x:100,y:50}, 90).type, "about-face");
+      const configured = factory({secondaryVertical:"up-jump-back"});
+      configured.begin(1, {x:100,y:100}, 0, "secondary");
+      assert.equal(configured.end(1, {x:100,y:50}, 90).type, "jump-back");
+      configured.begin(1, {x:100,y:100}, 100, "touch");
+      configured.begin(2, {x:150,y:100}, 110, "touch");
+      assert.equal(configured.end(1, {x:100,y:150}, 180), undefined);
+      assert.equal(configured.end(2, {x:150,y:150}, 190).type, "about-face");
+      configured.begin(1, {x:100,y:100}, 200, "secondary");
+      configured.reset();
+      assert.equal(configured.end(1, {x:100,y:50}, 260), undefined);
+    }
     const g = mod.createTouchLocomotionGestures();
     g.begin(1, { x: 100, y: 100 }, 0);
     assert.equal(g.sample(270), 1);

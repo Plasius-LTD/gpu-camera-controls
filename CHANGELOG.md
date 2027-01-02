@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Explicit opt-in secondary vertical assignment for cardinal and forward-steering gestures; preserve the existing default, primary steering, contextual taps and cancellation semantics (#5).
+
 ## [0.5.0] - 2027-01-01
 
 ### Added

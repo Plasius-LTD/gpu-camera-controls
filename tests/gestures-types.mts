@@ -32,3 +32,16 @@ const rate: number|undefined=steering.sample(300)?.turn;
 void rate;
 // @ts-expect-error steering gestures cannot strafe
 steering.sample(310)?.right;
+
+import type { CardinalGestureOptions } from '@plasius/gpu-camera-controls/gestures';
+const orientation: CardinalGestureOptions = { secondaryVertical: 'up-jump-back' };
+const configurableCardinal = createCardinalGestures(orientation);
+const configurableSteering = createSteeringGestures({ secondaryVertical: 'down-jump-back' });
+configurableCardinal.begin(1, {x:100,y:100}, 0, 'secondary');
+const verticalAction: CardinalAction|undefined = configurableCardinal.end(1, {x:100,y:40}, 100);
+const configurableTurn: number|undefined = configurableSteering.sample(300)?.turn;
+void verticalAction; void configurableTurn;
+// @ts-expect-error unknown orientation must not be accepted.
+createCardinalGestures({ secondaryVertical: 'flip' });
+// @ts-expect-error unknown option must not be accepted.
+createSteeringGestures({ invert: true });

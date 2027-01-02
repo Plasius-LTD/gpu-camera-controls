@@ -287,7 +287,11 @@ secondary strokes. Primary tap, walking, steering, rise and crouch are unchanged
 A two-finger or right mouse tap requests context. Release before 270 ms with
 at least 32 CSS pixels of travel on the same dominant axis for each contact.
 Left and right return `turn-left` and `turn-right`. Down returns `jump-back`,
-up returns `about-face`. The host chooses the turn angle and checks abilities.
+up returns `about-face` by default. Both cardinal and forward-steering factories
+accept the optional `secondaryVertical` setting, either `"down-jump-back"`
+(default, preserving prior consumers) or `"up-jump-back"` (up jumps backwards,
+down turns around). It is validated and copied at construction. The host
+chooses the turn angle and checks abilities; all other gestures are unchanged.
 Holding for 270 ms switches to look. An owned panel allows immediate horizontal
 look-away and suppresses world actions through release. A cancellation, split
 direction or equal-axis diagonal does not fire a discrete action.
@@ -301,3 +305,18 @@ pixels on either side of the press go straight. Rate rises smoothly to full
 left (−1) or right (+1) over the next 80 pixels. Integrate the rate with the
 simulation time step and angular speed, then move along the resulting heading.
 Moving back to centre holds the new heading. Releasing stops the walk.
+
+For the opposite secondary vertical assignment with the same forward
+hold-steering profile, for example:
+
+```ts
+const gestures = createSteeringGestures({ secondaryVertical: "up-jump-back" });
+```
+
+Use the identical normalized action routing for two-finger touch and right
+mouse. Short sideways strokes, context taps, primary swipes, look, held
+walking and panel ownership are independent of this setting. Reset on loss
+of pointer capture, visibility/focus ownership or a view transition; do not
+re-submit stale contacts as new input. Existing embodied jump/crouch/swim
+and keyboard/gamepad/XR adapters remain unchanged. See
+[ADR 0006](docs/adrs/adr-0006-configurable-cardinal-vertical-actions.md).
