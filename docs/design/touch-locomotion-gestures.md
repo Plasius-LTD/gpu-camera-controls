@@ -62,3 +62,12 @@ up returns `about-face`. The host chooses the turn angle and checks abilities.
 Holding for 270 ms switches to look. An owned panel allows immediate horizontal
 look-away and suppresses world actions through release. A cancellation, split
 direction or equal-axis diagonal does not fire a discrete action.
+
+The cardinal and forward-steering factories accept the same optional
+`secondaryVertical` setting. It defaults to `"down-jump-back"`. For a host
+that needs the opposite assignment, configure `"up-jump-back"`, making a
+short secondary up stroke `jump-back` and down `about-face`. Horizontal
+turns, contextual taps, primary actions, held movement, look-away and
+cancellation are independent of this choice. The factory validates and
+copies the setting once; existing consumers need not change. See
+[ADR 0006](../adrs/adr-0006-configurable-cardinal-vertical-actions.md).

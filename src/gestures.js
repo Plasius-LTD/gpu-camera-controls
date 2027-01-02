@@ -105,17 +105,36 @@ export function createDirectedGestures() {
   return directed(false);
 }
 
+// Resolve the optional orientation once, before any gesture begins. Do not
+// read accessors or retain the options object during input processing.
+function secondaryUpJumpsBack(options) {
+  if (options === undefined) return false;
+  const invalid = () => new TypeError("Invalid cardinal gesture options.");
+  if (options === null || typeof options !== "object"
+    || ![Object.prototype, null].includes(Object.getPrototypeOf(options)))
+    throw invalid();
+  const keys = Reflect.ownKeys(options);
+  if (!keys.length) return false;
+  if (keys.length !== 1 || keys[0] !== "secondaryVertical") throw invalid();
+  const descriptor = Object.getOwnPropertyDescriptor(options, "secondaryVertical");
+  if (!descriptor?.enumerable || !Object.hasOwn(descriptor, "value")) throw invalid();
+  const value = descriptor.value;
+  if (value === undefined || value === "down-jump-back") return false;
+  if (value === "up-jump-back") return true;
+  throw invalid();
+}
+
 /** Horizontal flicks resolve once, on release. Hold to look around. */
-export function createCardinalGestures() {
-  return directed(true);
+export function createCardinalGestures(options) {
+  return directed(true, false, secondaryUpJumpsBack(options));
 }
 
 /** Forward-only walking with horizontal drag controlling a normalized yaw rate. */
-export function createSteeringGestures() {
-  return directed(true, true);
+export function createSteeringGestures(options) {
+  return directed(true, true, secondaryUpJumpsBack(options));
 }
 
-function directed(cardinal, steer = false) {
+function directed(cardinal, steer = false, upJumpsBack = false) {
   const fingers = new Map();
   const down = new Set();
   const { holdMs, deadZonePx, swipePx } = DEFAULTS;
@@ -216,8 +235,8 @@ function directed(cardinal, steer = false) {
             Math.abs(item.y-item.origin.y) < Math.abs(item.x-item.origin.x));
           if (horizontal(-1)) type = "turn-left";
           else if (horizontal(1)) type = "turn-right";
-          else if (vertical(-1)) type = "about-face";
-          else if (vertical(1)) type = "jump-back";
+          else if (vertical(-1)) type = upJumpsBack ? "jump-back" : "about-face";
+          else if (vertical(1)) type = upJumpsBack ? "about-face" : "jump-back";
         } else if (vertical(-1)) type = secondary ? "jump-back" : "rise";
         else if (vertical(1)) type = secondary ? "about-face" : "crouch";
       }

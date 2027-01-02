@@ -55,12 +55,17 @@ export type CardinalAction = DirectedAction | (TouchGesturePoint & {type:"turn-l
 export interface CardinalGestures extends Omit<DirectedGestures,"end"> {
   end(id:number, point:TouchGesturePoint, at:number, cancelled?:boolean):CardinalAction|undefined;
 }
-/** Secondary flicks turn left/right, jump back on down and reverse heading on up. */
-export function createCardinalGestures():CardinalGestures;
+export interface CardinalGestureOptions {
+  /** Default "down-jump-back" preserves 0.4.0 behavior. Applies only to short
+   * secondary vertical strokes, equally for paired touch and right mouse. */
+  secondaryVertical?: "down-jump-back" | "up-jump-back";
+}
+/** Secondary flicks turn left/right; configurable vertical backwards jump and about-face. */
+export function createCardinalGestures(options?:CardinalGestureOptions):CardinalGestures;
 
 export interface SteeringGestures extends Omit<CardinalGestures,"sample"> {
   /** Integrate turn (-1 left, +1 right) against simulation time at the host's angular speed. */
   sample(at:number):{forward:1;turn:number}|undefined;
 }
 /** Cardinal secondary gestures and forward-only primary hold steering. */
-export function createSteeringGestures():SteeringGestures;
+export function createSteeringGestures(options?:CardinalGestureOptions):SteeringGestures;
